@@ -130,12 +130,12 @@
   /* ---------- Typing terminal (from the original site) ---------- */
   var codeEl = document.getElementById("code");
   var lines = [
-    '<span class="k">from</span> datetime <span class="k">import</span> date',
+    '<span class="k">from</span> __future__ <span class="k">import</span> ideas',
     '',
     '<span class="k">class</span> <span class="c">Human</span>:',
     '    <span class="k">def</span> <span class="f">__init__</span>(self, name, **kwargs):',
     '        self.name = <span class="s">"Rujan Tandukar"</span>',
-    '        self.age = date.today().year - <span class="n">2002</span>',
+    '        self.status = <span class="n">200</span>',
     '        self.love = <span class="s">"Backend"</span>',
     '        self.coffee = <span class="s">"Liquid sanity"</span>'
   ];
