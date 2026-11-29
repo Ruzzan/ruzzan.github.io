@@ -637,7 +637,8 @@ html.is-locked { overflow: hidden; }
   .sec-title, .contact .sec-title { font-size: clamp(2.1rem, 11vw, 3.4rem); overflow-wrap: break-word; }
   .hide-sm { display: none; }
   .hero__ctas .btn { flex: 1 1 auto; justify-content: center; }
-  .term__code { font-size: .74rem; min-height: 220px; }
+  /* wrap long code lines instead of scrolling sideways on phones */
+  .term__code { font-size: .72rem; min-height: 220px; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; }
 
   .about { grid-template-columns: 1fr; }
   .portrait, .about__text { grid-column: 1 / -1; }

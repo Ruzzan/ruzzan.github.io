@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
-<script>try{var t=localStorage.getItem("neo-theme");if(t&&t!=="volt")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>var t="mint";try{t=localStorage.getItem("neo-theme")||t}catch(e){}if(t!=="volt")document.documentElement.setAttribute("data-theme",t)</script>
 <style>
   .nf { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 22px; max-width: var(--max); margin: 0 auto; padding: 48px var(--gutter); }
   .nf__code { margin: 0; font: 900 clamp(6rem, 24vw, 16rem)/.85 var(--f-display); font-stretch: 115%; letter-spacing: -.05em; }

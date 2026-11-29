@@ -100,12 +100,12 @@
   var THEMES = { bubblegum: "Bubblegum", volt: "Volt", mint: "Mint" };
   var dots = document.querySelectorAll(".term__dots button");
   function setTheme(name) {
-    if (!THEMES[name]) name = "volt";
+    if (!THEMES[name]) name = "mint";
     if (name === "volt") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", name);
     dots.forEach(function (d) { d.setAttribute("aria-pressed", String(d.dataset.theme === name)); });
     store("neo-theme", name);
   }
-  setTheme(store("neo-theme") || "volt");
+  setTheme(store("neo-theme") || "mint"); // mint (teal) is the default
   dots.forEach(function (d) {
     d.addEventListener("click", function () { setTheme(d.dataset.theme); });
   });
