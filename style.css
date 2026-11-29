@@ -403,7 +403,8 @@ html.is-locked { overflow: hidden; }
 .kit__block--ink .kit__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .kit__block--ink .kit__list li { border-bottom: 1.5px dashed rgba(245,241,232,.35); border-right: 1.5px dashed rgba(245,241,232,.35); }
 .kit__block--ink .kit__list li:nth-child(3n) { border-right: 0; }
-.kit__block--ink .kit__list li:nth-last-child(-n+3) { border-bottom: 0; }
+/* last grid row has no bottom line (grid layout only; on phones it is a plain list) */
+@media (min-width: 641px) { .kit__block--ink .kit__list li:nth-last-child(-n+3) { border-bottom: 0; } }
 .kit__block--ink .kit__list li:hover { background: var(--yellow); color: var(--ink); }
 .kit__block--ink .kit__list .ico { background: transparent; color: var(--cream); }
 .kit__block--ink .kit__list li:hover .ico { background: var(--ink); color: var(--yellow); border-color: var(--ink); }
