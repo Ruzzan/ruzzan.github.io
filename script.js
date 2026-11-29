@@ -134,9 +134,9 @@
     '',
     '<span class="k">class</span> <span class="c">Human</span>:',
     '    <span class="k">def</span> <span class="f">__init__</span>(self, name, **kwargs):',
-    '        self.name   = <span class="s">"Rujan Tandukar"</span>',
-    '        self.age    = date.today().year - <span class="n">2002</span>',
-    '        self.love   = <span class="s">"Backend"</span>',
+    '        self.name = <span class="s">"Rujan Tandukar"</span>',
+    '        self.age = date.today().year - <span class="n">2002</span>',
+    '        self.love = <span class="s">"Backend"</span>',
     '        self.coffee = <span class="s">"Liquid sanity"</span>'
   ];
   var cursor = '<span class="cursor"></span>';
@@ -164,6 +164,28 @@
       };
       setTimeout(typeLine, 900);
     }
+  }
+
+  /* ---------- "20+ projects delivered": count up when it scrolls into view ---------- */
+  var countEl = document.querySelector("[data-count]");
+  if (countEl && !reduceMotion && "IntersectionObserver" in window) {
+    var target = parseInt(countEl.getAttribute("data-count"), 10);
+    countEl.textContent = "0+";
+    var countObs = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      countObs.disconnect();
+      var start = null, dur = 1400;
+      var tickCount = function (t) {
+        if (start === null) start = t;
+        var p = Math.min((t - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3); // ease-out
+        countEl.textContent = Math.round(eased * target) + "+";
+        if (p < 1) requestAnimationFrame(tickCount);
+        else countEl.classList.add("is-done");
+      };
+      requestAnimationFrame(tickCount);
+    }, { threshold: 0.6 });
+    countObs.observe(countEl);
   }
 
   /* ---------- Digital rain behind the hero ---------- */
